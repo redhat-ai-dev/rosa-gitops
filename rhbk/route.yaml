@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: rhbk
+  annotations:
+    haproxy.router.openshift.io/set-forwarded-headers: replace
+spec:
+  path: /auth
+  to:
+    kind: Service
+    name: rhbk-service
+  port:
+    targetPort: https
+  tls:
+    termination: reencrypt
+    insecureEdgeTerminationPolicy: Redirect
