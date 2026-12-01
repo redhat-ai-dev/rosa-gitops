@@ -1,0 +1,36 @@
+apiVersion: k8s.keycloak.org/v2beta1
+kind: Keycloak
+metadata:
+  name: rhbk
+spec:
+  instances: 1
+  db:
+    vendor: postgres
+    host: rhbk-postgresql-rw
+    database: keycloak
+    schema: public
+    usernameSecret:
+      name: rhbk-postgresql-app
+      key: username
+    passwordSecret:
+      name: rhbk-postgresql-app
+      key: password
+  http:
+    tlsSecret: rhbk-service-tls
+    annotations:
+      service.beta.openshift.io/serving-cert-secret-name: rhbk-service-tls
+  hostname:
+    strict: false
+  proxy:
+    headers: forwarded
+  ingress:
+    enabled: false
+  networkPolicy:
+    enabled: true
+    https:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: openshift-ingress
+  additionalOptions:
+    - name: http-relative-path
+      value: /auth

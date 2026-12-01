@@ -1,0 +1,21 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: rhbk-postgresql
+spec:
+  instances: 1
+  # yamllint disable-line rule:line-length
+  imageName: ghcr.io/cloudnative-pg/postgresql:16.16-202611300810-system-bookworm@sha256:744109269d57d383f2612d85a7e4276856254a23310a43e64513c6376a6cd08c
+  storage:
+    storageClass: gp3-csi
+    size: 2Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+  bootstrap:
+    initdb:
+      database: keycloak
+      owner: keycloak
